@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Bomba Sports</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 40px;
+            background: linear-gradient(135deg, var(--light-bg) 0%, #252525 100%);
+            border-radius: 10px;
+            border: 2px solid var(--primary-red);
+        }
+
+        .admin-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--primary-dark);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-red);
+        }
+
+        .admin-section h3 {
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+
+        .test-account {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .test-account strong {
+            color: var(--primary-red);
+        }
+
+        .instruction {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--primary-red);
+            line-height: 1.6;
+        }
+
+        .instruction code {
+            background: var(--primary-dark);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: var(--primary-red);
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <img src="logo.png" alt="BOMBA SPORTS" class="logo-img">
+            </div>
+                <div class="floating-wishlist">
+                    <a href="wishlist.html" class="wishlist-btn-floating">❤️<span class="wishlist-count">0</span></a>
+                </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="basketball.html" class="nav-link">Basketball</a></li>
+                <li><a href="tennis.html" class="nav-link">Tennis</a></li>
+                <li><a href="mma.html" class="nav-link">MMA</a></li>
+                <li><a href="football.html" class="nav-link">Football</a></li>
+                <li class="user-cart">
+                    <a href="login.html" class="nav-link auth-btn">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Admin Panel -->
+    <div class="admin-container">
+        <h1 style="color: var(--primary-red); margin-bottom: 40px; text-align: center;">⚙️ Bomba Sports - Admin Guide</h1>
+
+        <!-- Getting Started -->
+        <div class="admin-section">
+            <h3>🚀 Getting Started</h3>
+            <div class="instruction">
+                <strong>Step 1:</strong> Open all HTML files in your web browser
+            </div>
+            <div class="instruction">
+                <strong>Step 2:</strong> Start by clicking on the Home page (index.html)
+            </div>
+            <div class="instruction">
+                <strong>Step 3:</strong> Sign up for a test account or use one below
+            </div>
+            <div class="instruction">
+                <strong>Step 4:</strong> Browse products and explore all features
+            </div>
+        </div>
+
+        <!-- Test Accounts -->
+        <div class="admin-section">
+            <h3>👤 Test Accounts</h3>
+            <p style="color: #999; margin-bottom: 15px;">Use these to test the login system. Or create your own!</p>
+            
+            <div class="test-account">
+                <strong>Demo Account 1</strong><br>
+                Email: <code>demo@bombasports.com</code><br>
+                Password: <code>demo123</code>
+            </div>
+
+            <div class="test-account">
+                <strong>Demo Account 2</strong><br>
+                Email: <code>athlete@sports.com</code><br>
+                Password: <code>sport123</code>
+            </div>
+
+            <div class="test-account">
+                <strong>Admin Account</strong><br>
+                Email: <code>admin@bombasports.com</code><br>
+                Password: <code>admin123</code>
+            </div>
+        </div>
+
+        <!-- Feature Testing -->
+        <div class="admin-section">
+            <h3>✅ Feature Testing Checklist</h3>
+            
+            <div class="instruction">
+                <strong>Navigation:</strong><br>
+                ✓ Click navbar items to navigate between categories<br>
+                ✓ Logo glows continuously<br>
+                ✓ Navbar stays at top when scrolling
+            </div>
+
+            <div class="instruction">
+                <strong>Categories:</strong><br>
+                ✓ Visit Basketball, Tennis, MMA, Football pages<br>
+                ✓ Each shows different products<br>
+                ✓ Hover over cards for animations
+            </div>
+
+            <div class="instruction">
+                <strong>Products:</strong><br>
+                ✓ Click "View Details" to see full product info<br>
+                ✓ Add products to cart<br>
+                ✓ Wishlist button works (saves to browser)
+            </div>
+
+            <div class="instruction">
+                <strong>Shopping Cart:</strong><br>
+                ✓ Add multiple products<br>
+                ✓ Adjust quantities<br>
+                ✓ Remove items<br>
+                ✓ View total price
+            </div>
+
+            <div class="instruction">
+                <strong>Authentication:</strong><br>
+                ✓ Create new account in Sign Up<br>
+                ✓ Login with credentials<br>
+                ✓ See user name in navbar<br>
+                ✓ Logout by clicking name
+            </div>
+
+            <div class="instruction">
+                <strong>Reviews:</strong><br>
+                ✓ Click stars to rate products<br>
+                ✓ Write review text<br>
+                ✓ Enter your name<br>
+                ✓ Submit and see review appear<br>
+                ✓ Reviews persist in browser storage
+            </div>
+
+            <div class="instruction">
+                <strong>Animations:</strong><br>
+                ✓ Hero section fades in on page load<br>
+                ✓ Cards slide and transform on hover<br>
+                ✓ Buttons glow on hover<br>
+                ✓ Reviews slide in animation<br>
+                ✓ Smooth transitions throughout
+            </div>
+
+            <div class="instruction">
+                <strong>Responsive Design:</strong><br>
+                ✓ Resize browser window to see mobile layout<br>
+                ✓ Test on mobile device if available<br>
+                ✓ All elements stack properly on small screens
+            </div>
+        </div>
+
+        <!-- Adding Custom Images -->
+        <div class="admin-section">
+            <h3>🖼️ Adding Custom Images</h3>
+            
+            <div class="instruction">
+                <strong>Current Setup:</strong><br>
+                Products currently use emojis as placeholders. You can replace these with real images.
+            </div>
+
+            <div class="instruction">
+                <strong>Method 1: Simple Image Folder</strong><br>
+                1. Create an "images" folder in your project directory<br>
+                2. Add your product images there<br>
+                3. Edit app.js line ~20, change:<br>
+                <code>image: '🏀'</code> to <code>image: 'images/basketball.jpg'</code><br>
+                4. Refresh the page
+            </div>
+
+            <div class="instruction">
+                <strong>Method 2: Using File Upload</strong><br>
+                The <code>handleImageUpload()</code> function in app.js supports uploading images<br>
+                It converts images to base64 and stores in browser's localStorage<br>
+                Perfect for testing without a server
+            </div>
+
+            <div class="instruction">
+                <strong>Recommended Image Sizes:</strong><br>
+                - Product images: 400x400 pixels<br>
+                - JPG or PNG format<br>
+                - Optimized for web (under 500KB each)
+            </div>
+        </div>
+
+        <!-- Data Storage -->
+        <div class="admin-section">
+            <h3>💾 Browser Storage Information</h3>
+            
+            <div class="instruction">
+                <strong>Where Data is Stored:</strong><br>
+                All data is saved in browser's localStorage<br>
+                Works offline and persists after closing browser<br>
+                Each browser profile has separate data
+            </div>
+
+            <div class="instruction">
+                <strong>Stored Data Includes:</strong><br>
+                • User accounts (encrypted in real version)<br>
+                • Shopping cart items<br>
+                • Product reviews<br>
+                • User profile info
+            </div>
+
+            <div class="instruction">
+                <strong>Clear All Data:</strong><br>
+                Press <code>F12</code> to open Developer Tools<br>
+                Go to Application → Local Storage<br>
+                Right-click and delete all entries<br>
+                Or clear browser cache/cookies
+            </div>
+        </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="admin-section">
+            <h3>⌨️ Keyboard Shortcuts</h3>
+            
+            <div class="instruction">
+                <strong>F12:</strong> Open Developer Tools<br>
+                <strong>Ctrl+Shift+I:</strong> Open Inspector<br>
+                <strong>Ctrl+J:</strong> Open Console<br>
+                <strong>Ctrl+Shift+Delete:</strong> Clear Cache
+            </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div class="admin-section">
+            <h3>🔧 Troubleshooting</h3>
+            
+            <div class="instruction">
+                <strong>Products not showing?</strong><br>
+                → Clear browser cache (Ctrl+Shift+Delete)<br>
+                → Check console for errors (F12)<br>
+                → Ensure app.js is loading
+            </div>
+
+            <div class="instruction">
+                <strong>Login issues?</strong><br>
+                → Try creating new account first<br>
+                → Check localStorage quota<br>
+                → Try in private/incognito window
+            </div>
+
+            <div class="instruction">
+                <strong>Animations not working?</strong><br>
+                → Update your browser<br>
+                → Check if CSS is loading properly<br>
+                → Disable browser extensions
+            </div>
+
+            <div class="instruction">
+                <strong>Data lost after refresh?</strong><br>
+                → Check localStorage isn't disabled<br>
+                → Check browser privacy settings<br>
+                → Try different browser
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="admin-section">
+            <h3>🔗 Quick Links</h3>
+            <p style="color: #999; margin-bottom: 15px;">Jump to any page quickly:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <a href="index.html" class="btn-view" style="display: block; text-align: center; text-decoration: none;">🏠 Home</a>
+                <a href="basketball.html" class="btn-view" style="display: block; text-align: center; text-decoration: none;">🏀 Basketball</a>
+                <a href="tennis.html" class="btn-view" style="display: block; text-align: center; text-decoration: none;">🎾 Tennis</a>
+                <a href="mma.html" class="btn-view" style="display: block; text-align: center; text-decoration: none;">🥊 MMA</a>
+                <a href="football.html" class="btn-view" style="display: block; text-align: center; text-decoration: none;">⚽ Football</a>
+                <a href="login.html" class="btn-view" style="display: block; text-align: center; text-decoration: none;">🔐 Login</a>
+                <a href="signup.html" class="btn-view" style="display: block; text-align: center; text-decoration: none;">📝 Sign Up</a>
+                <a href="cart.html" class="btn-view" style="display: block; text-align: center; text-decoration: none;">🛒 Cart</a>
+            </div>
+        </div>
+
+        <!-- Features Summary -->
+        <div class="admin-section">
+            <h3>⭐ Features Summary</h3>
+            
+            <div class="instruction">
+                ✅ Smooth animations and transitions<br>
+                ✅ 4 Product categories (Basketball, Tennis, MMA, Football)<br>
+                ✅ 12 Pre-loaded products with pricing<br>
+                ✅ User login and sign-up system<br>
+                ✅ Shopping cart functionality<br>
+                ✅ Review and rating system<br>
+                ✅ Responsive mobile design<br>
+                ✅ Black and red color theme<br>
+                ✅ Image support (emoji + custom images)<br>
+                ✅ Browser storage persistence
+            </div>
+        </div>
+
+        <!-- Support -->
+        <div class="admin-section" style="background: linear-gradient(135deg, rgba(227, 25, 55, 0.1), rgba(227, 25, 55, 0.05)); border-left-color: var(--accent-red);">
+            <h3 style="color: var(--accent-red);">💬 Support</h3>
+            
+            <div class="instruction">
+                <strong>Need Help?</strong><br>
+                1. Check the README.md file for detailed documentation<br>
+                2. Look at browser console (F12) for error messages<br>
+                3. Review the troubleshooting section above<br>
+                4. Try clearing cache and reloading
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Bomba Sports</h4>
+                <p>Your trusted source for premium sports equipment worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@bombasports.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <p>Facebook | Twitter | Instagram</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bomba Sports. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create demo accounts automatically
+        document.addEventListener('DOMContentLoaded', function() {
+            const demoAccounts = [
+                { email: 'demo@bombasports.com', password: 'demo123', name: 'Demo User' },
+                { email: 'athlete@sports.com', password: 'sport123', name: 'Athlete Pro' },
+                { email: 'admin@bombasports.com', password: 'admin123', name: 'Admin' }
+            ];
+
+            let users = JSON.parse(localStorage.getItem('bomba_users')) || {};
+            
+            demoAccounts.forEach(account => {
+                if (!users[account.email]) {
+                    users[account.email] = {
+                        email: account.email,
+                        password: account.password,
+                        name: account.name,
+                        createdAt: new Date().toISOString()
+                    };
+                }
+            });
+
+            localStorage.setItem('bomba_users', JSON.stringify(users));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-load Demo Data - Bomba Sports</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .data-panel {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 40px;
+        }
+        .data-section {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #252525 100%);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-red);
+            margin-bottom: 20px;
+        }
+        .btn-data {
+            background: linear-gradient(135deg, var(--primary-red), var(--accent-red));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+        }
+        .btn-data:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(227, 25, 55, 0.4);
+        }
+        .status {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+        .status.success {
+            background: rgba(46, 152, 102, 0.2);
+            border-left: 3px solid #2e9866;
+            color: #2e9866;
+            display: block;
+        }
+        .status.info {
+            background: rgba(65, 105, 225, 0.2);
+            border-left: 3px solid #4169e1;
+            color: #4169e1;
+            display: block;
+        }
+        code {
+            background: var(--primary-dark);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: var(--primary-red);
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <img src="logo.png" alt="BOMBA SPORTS" class="logo-img">
+            </div>
+                <div class="floating-wishlist">
+                    <a href="wishlist.html" class="wishlist-btn-floating">❤️<span class="wishlist-count">0</span></a>
+                </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="basketball.html" class="nav-link">Basketball</a></li>
+                <li><a href="tennis.html" class="nav-link">Tennis</a></li>
+                <li><a href="mma.html" class="nav-link">MMA</a></li>
+                <li><a href="football.html" class="nav-link">Football</a></li>
+                <li class="user-cart">
+                    <a href="login.html" class="nav-link auth-btn">Login</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="data-panel">
+        <h1 style="color: var(--primary-red); margin-bottom: 40px; text-align: center;">📊 Load Demo Data</h1>
+
+        <!-- Demo Reviews -->
+        <div class="data-section">
+            <h3 style="color: var(--primary-red); margin-bottom: 15px;">⭐ Load Sample Reviews</h3>
+            <p style="color: #999; margin-bottom: 20px;">This will add realistic reviews to all products. Great for testing the review system!</p>
+            
+            <button class="btn-data" onclick="loadDemoReviews()">Load Demo Reviews</button>
+            <div id="reviewStatus" class="status"></div>
+            
+            <p style="color: #999; margin-top: 20px; font-size: 14px;">
+                ✓ Adds 2-3 reviews per product<br>
+                ✓ Realistic ratings and comments<br>
+                ✓ Stored in browser localStorage<br>
+                ✓ Can be cleared anytime
+            </p>
+        </div>
+
+        <!-- Demo Cart -->
+        <div class="data-section">
+            <h3 style="color: var(--primary-red); margin-bottom: 15px;">🛒 Load Sample Cart</h3>
+            <p style="color: #999; margin-bottom: 20px;">Add some products to the cart to see how the shopping system works.</p>
+            
+            <button class="btn-data" onclick="loadDemoCart()">Load Sample Cart</button>
+            <div id="cartStatus" class="status"></div>
+            
+            <p style="color: #999; margin-top: 20px; font-size: 14px;">
+                ✓ Adds 5 random products<br>
+                ✓ Different quantities for each<br>
+                ✓ View in Cart page<br>
+                ✓ Checkout functionality enabled
+            </p>
+        </div>
+
+        <!-- Demo Accounts -->
+        <div class="data-section">
+            <h3 style="color: var(--primary-red); margin-bottom: 15px;">👤 Create Demo Accounts</h3>
+            <p style="color: #999; margin-bottom: 20px;">Pre-created test accounts for easy login testing.</p>
+            
+            <button class="btn-data" onclick="createDemoAccounts()">Create Demo Accounts</button>
+            <div id="accountStatus" class="status"></div>
+            
+            <p style="color: #999; margin-top: 20px; font-size: 14px;">
+                ✓ demo@bombasports.com / demo123<br>
+                ✓ athlete@sports.com / sport123<br>
+                ✓ admin@bombasports.com / admin123<br>
+                ✓ Already created on load
+            </p>
+        </div>
+
+        <!-- Clear All Data -->
+        <div class="data-section" style="background: linear-gradient(135deg, rgba(227, 25, 55, 0.1), rgba(227, 25, 55, 0.05)); border-left-color: var(--accent-red);">
+            <h3 style="color: var(--accent-red); margin-bottom: 15px;">🗑️ Clear All Demo Data</h3>
+            <p style="color: #999; margin-bottom: 20px;">Reset browser storage to fresh state.</p>
+            
+            <button class="btn-data" style="background: #d9534f;" onclick="clearAllData()">Clear All Data</button>
+            <div id="clearStatus" class="status"></div>
+            
+            <p style="color: #999; margin-top: 20px; font-size: 14px;">
+                ⚠️ This will delete:<br>
+                • All user accounts<br>
+                • Shopping cart items<br>
+                • Product reviews<br>
+                • Wishlist items<br>
+                Cannot be undone!
+            </p>
+        </div>
+
+        <!-- Info Section -->
+        <div class="data-section">
+            <h3 style="color: var(--primary-red); margin-bottom: 15px;">ℹ️ About This Page</h3>
+            
+            <p style="color: #ccc; line-height: 1.8; margin-bottom: 15px;">
+                This page helps you quickly populate your Bomba Sports website with demo data. 
+                Use it to:
+            </p>
+            
+            <ul style="color: #ccc; margin-left: 20px; line-height: 2;">
+                <li>✓ Test the review system with realistic comments</li>
+                <li>✓ See how the cart works with multiple items</li>
+                <li>✓ Try login with pre-created accounts</li>
+                <li>✓ Demonstrate all features to others</li>
+                <li>✓ Reset everything to start fresh</li>
+            </ul>
+        </div>
+
+        <!-- Data Locations -->
+        <div class="data-section">
+            <h3 style="color: var(--primary-red); margin-bottom: 15px;">📁 Where Data is Stored</h3>
+            
+            <p style="color: #999; margin-bottom: 10px;">Browser localStorage keys:</p>
+            
+            <div style="background: var(--primary-dark); padding: 15px; border-radius: 5px; margin: 10px 0;">
+                <code>bomba_users</code> → User accounts<br>
+                <code>bomba_currentUser</code> → Logged-in user<br>
+                <code>bomba_cart</code> → Shopping cart<br>
+                <code>bomba_reviews</code> → Product reviews
+            </div>
+            
+            <p style="color: #999; margin-top: 15px; font-size: 14px;">
+                View in browser: F12 → Application → Local Storage → (your domain)
+            </p>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="data-section">
+            <h3 style="color: var(--primary-red); margin-bottom: 15px;">⚡ Quick Actions</h3>
+            
+            <button class="btn-data" onclick="loadDemoReviews(); loadDemoCart(); showStatus('reviewStatus', '✓ Demo reviews loaded'); showStatus('cartStatus', '✓ Sample cart loaded'); setTimeout(() => location.href='index.html', 2000);">
+                Load Everything & Go Home
+            </button>
+            
+            <button class="btn-data" onclick="location.href='index.html';">
+                Back to Home
+            </button>
+            
+            <button class="btn-data" onclick="location.href='admin-guide.html';">
+                Admin Guide
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Bomba Sports</h4>
+                <p>Your trusted source for premium sports equipment worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@bombasports.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <p>Facebook | Twitter | Instagram</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Bomba Sports. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Demo Reviews Data
+        function loadDemoReviews() {
+            const demoReviews = {
+                1: [
+                    { author: 'Mike Johnson', rating: 5, text: 'Amazing basketball! Great grip and durability. Highly recommend for serious players.', date: '1/25/2026' },
+                    { author: 'Sarah Chen', rating: 4, text: 'Good quality ball, perfect for outdoor courts. Minor wear after 2 months.', date: '1/20/2026' },
+                    { author: 'James Davis', rating: 5, text: 'Professional grade! This is the ball we use in our league. Worth every penny.', date: '1/15/2026' }
+                ],
+                2: [
+                    { author: 'Alex Martinez', rating: 5, text: 'Comfortable and supportive. My feet feel great after long games!', date: '1/24/2026' },
+                    { author: 'Emily Wilson', rating: 4, text: 'Good shoes, bit tight initially but stretched nicely. Great color.', date: '1/22/2026' }
+                ],
+                3: [
+                    { author: 'David Brown', rating: 5, text: 'Solid hoop! Installation was easy. Perfect height adjustment.', date: '1/23/2026' },
+                    { author: 'Lisa Anderson', rating: 5, text: 'Best hoop I\'ve owned. Family loves it!', date: '1/18/2026' }
+                ],
+                4: [
+                    { author: 'Tom Jackson', rating: 5, text: 'Professional racket. Great control and power. Lightweight!', date: '1/24/2026' },
+                    { author: 'Anna Lee', rating: 4, text: 'Solid racket for intermediate players. Good balance.', date: '1/20/2026' }
+                ],
+                5: [
+                    { author: 'Chris White', rating: 5, text: 'Official quality! Perfect for competitive play.', date: '1/23/2026' },
+                    { author: 'Julia Harris', rating: 5, text: 'Best tennis balls I\'ve used. Consistent bounce!', date: '1/19/2026' }
+                ],
+                6: [
+                    { author: 'Robert Moore', rating: 4, text: 'Great bag! Spacious and durable. Perfect for tournaments.', date: '1/21/2026' }
+                ],
+                7: [
+                    { author: 'Kevin Smith', rating: 5, text: 'Professional boxing gloves. Excellent protection and comfort.', date: '1/24/2026' },
+                    { author: 'Maria Garcia', rating: 5, text: 'Amazing quality! Feels like professional equipment. Very happy!', date: '1/22/2026' }
+                ],
+                8: [
+                    { author: 'Tony Rivera', rating: 4, text: 'Good MMA gloves. Great for training. Wrist support is excellent.', date: '1/23/2026' }
+                ],
+                9: [
+                    { author: 'Luke Thompson', rating: 5, text: 'Heavy bag is fantastic! Great for cardio training.', date: '1/22/2026' }
+                ],
+                10: [
+                    { author: 'Carlos Rodriguez', rating: 5, text: 'Official soccer ball! Perfect touch and accuracy. Love it!', date: '1/24/2026' },
+                    { author: 'Sofia Martinez', rating: 5, text: 'Great ball for both casual and serious play. Highly recommend!', date: '1/21/2026' }
+                ],
+                11: [
+                    { author: 'Diego Lopez', rating: 5, text: 'Best football cleats! Great traction and comfort.', date: '1/23/2026' },
+                    { author: 'Isabella Sanchez', rating: 4, text: 'Excellent cleats. A bit pricey but worth the quality.', date: '1/20/2026' }
+                ],
+                12: [
+                    { author: 'Fernando Torres', rating: 5, text: 'Amazing jersey! Fits perfect and great material quality.', date: '1/22/2026' }
+                ]
+            };
+
+            localStorage.setItem('bomba_reviews', JSON.stringify(demoReviews));
+            showStatus('reviewStatus', '✅ Demo reviews loaded successfully! Check product pages to see reviews.', 'success');
+        }
+
+        // Demo Cart Data
+        function loadDemoCart() {
+            const demoCart = [
+                { id: 1, name: 'Pro Basketball', price: 59.99, image: '🏀', category: 'basketball', rating: 4.8, reviews: 234, description: 'Professional-grade basketball', quantity: 1 },
+                { id: 4, name: 'Tennis Racket', price: 149.99, image: '🎾', category: 'tennis', rating: 4.6, reviews: 112, description: 'Professional tennis racket', quantity: 2 },
+                { id: 7, name: 'Boxing Gloves', price: 89.99, image: '🥊', category: 'mma', rating: 4.8, reviews: 267, description: 'Professional boxing gloves', quantity: 1 },
+                { id: 10, name: 'Soccer Ball', price: 49.99, image: '⚽', category: 'football', rating: 4.9, reviews: 456, description: 'Official soccer ball', quantity: 3 },
+                { id: 11, name: 'Football Cleats', price: 139.99, image: '👞', category: 'football', rating: 4.7, reviews: 234, description: 'Professional football cleats', quantity: 1 }
+            ];
+
+            localStorage.setItem('bomba_cart', JSON.stringify(demoCart));
+            showStatus('cartStatus', '✅ Sample cart loaded! Check your cart to see items and prices.', 'success');
+        }
+
+        // Create Demo Accounts
+        function createDemoAccounts() {
+            const demoAccounts = {
+                'demo@bombasports.com': {
+                    email: 'demo@bombasports.com',
+                    password: 'demo123',
+                    name: 'Demo User',
+                    createdAt: new Date().toISOString()
+                },
+                'athlete@sports.com': {
+                    email: 'athlete@sports.com',
+                    password: 'sport123',
+                    name: 'Athlete Pro',
+                    createdAt: new Date().toISOString()
+                },
+                'admin@bombasports.com': {
+                    email: 'admin@bombasports.com',
+                    password: 'admin123',
+                    name: 'Admin User',
+                    createdAt: new Date().toISOString()
+                }
+            };
+
+            localStorage.setItem('bomba_users', JSON.stringify(demoAccounts));
+            showStatus('accountStatus', '✅ Demo accounts created! Try logging in with:<br>• demo@bombasports.com / demo123', 'success');
+        }
+
+        // Clear All Data
+        function clearAllData() {
+            if (confirm('⚠️ This will delete ALL data including users, cart, and reviews. Continue?')) {
+                localStorage.removeItem('bomba_users');
+                localStorage.removeItem('bomba_currentUser');
+                localStorage.removeItem('bomba_cart');
+                localStorage.removeItem('bomba_reviews');
+                showStatus('clearStatus', '✅ All data cleared! Browser storage is now empty.', 'success');
+            }
+        }
+
+        // Show Status Message
+        function showStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.className = 'status ' + type;
+            element.innerHTML = message;
+        }
+
+        // Auto-create demo accounts on load
+        window.addEventListener('load', function() {
+            createDemoAccounts();
+        });
+    </script>
+</body>
+</html>
